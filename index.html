@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRM System - Login</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  
+    <div id="loginPage" class="page active">
+        <div class="container">
+            <div class="form-card">
+                <h1>CRM System Login</h1>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="loginEmail">Email</label>
+                        <input type="email" id="loginEmail" required placeholder="Enter your email">
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" required placeholder="Enter your password">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Login</button>
+                    <p class="text-center">Don't have an account? <a href="#" id="showRegister">Register here</a></p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+   
+    <div id="registerPage" class="page">
+        <div class="container">
+            <div class="form-card">
+                <h1>Create Account</h1>
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label for="regName">Full Name</label>
+                        <input type="text" id="regName" required placeholder="Enter your full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="regEmail">Email</label>
+                        <input type="email" id="regEmail" required placeholder="Enter your email">
+                    </div>
+                    <div class="form-group">
+                        <label for="regPhone">Phone</label>
+                        <input type="tel" id="regPhone" required placeholder="Enter your phone number">
+                    </div>
+                    <div class="form-group">
+                        <label for="regPassword">Password</label>
+                        <input type="password" id="regPassword" required placeholder="Create a password">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Register</button>
+                    <p class="text-center">Already have an account? <a href="#" id="showLogin">Login here</a></p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+   
+    <div id="dashboardPage" class="page">
+        <nav class="navbar">
+            <div class="nav-content">
+                <h2>CRM Dashboard</h2>
+                <div class="nav-right">
+                    <span id="userNameDisplay"></span>
+                    <button id="logoutBtn" class="btn btn-secondary">Logout</button>
+                </div>
+            </div>
+        </nav>
+
+        <div class="container">
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="profile">My Profile</button>
+                <button class="tab-btn" data-tab="leads">Lead Management</button>
+            </div>
+
+            
+            <div id="profileTab" class="tab-content active">
+                <div class="card">
+                    <h2>Customer Profile</h2>
+                    <form id="profileForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="profileName">Full Name</label>
+                                <input type="text" id="profileName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="profileEmail">Email</label>
+                                <input type="email" id="profileEmail" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="profilePhone">Phone</label>
+                                <input type="tel" id="profilePhone" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="profileCompany">Company</label>
+                                <input type="text" id="profileCompany">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="profileAddress">Address</label>
+                            <textarea id="profileAddress" rows="3"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Update Profile</button>
+                    </form>
+                </div>
+            </div>
+
+            
+            <div id="leadsTab" class="tab-content">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Lead Management</h2>
+                        <button id="addLeadBtn" class="btn btn-primary">Add New Lead</button>
+                    </div>
+
+                  
+                    <div id="leadFormContainer" class="form-container" style="display: none;">
+                        <h3 id="leadFormTitle">Add New Lead</h3>
+                        <form id="leadForm">
+                            <input type="hidden" id="leadId">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="leadName">Lead Name</label>
+                                    <input type="text" id="leadName" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="leadEmail">Email</label>
+                                    <input type="email" id="leadEmail" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="leadPhone">Phone</label>
+                                    <input type="tel" id="leadPhone" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="leadCompany">Company</label>
+                                    <input type="text" id="leadCompany">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="leadStatus">Status</label>
+                                    <select id="leadStatus" required>
+                                        <option value="new">New</option>
+                                        <option value="contacted">Contacted</option>
+                                        <option value="converted">Converted</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="leadSource">Source</label>
+                                    <input type="text" id="leadSource" placeholder="e.g., Website, Referral">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="leadNotes">Notes</label>
+                                <textarea id="leadNotes" rows="3"></textarea>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">Save Lead</button>
+                                <button type="button" id="cancelLeadBtn" class="btn btn-secondary">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    
+                    <div class="table-container">
+                        <table id="leadsTable">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Company</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="leadsTableBody">
+                               
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="notification" class="notification"></div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
